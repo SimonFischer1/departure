@@ -72,7 +72,7 @@ entries.forEach(s=>{
  const st=+s.d===+today?"now":s.d<today?"past":"future",li=el("li","item "+st);
  const node=el("div","node");node.innerHTML=ICON[s.icon]||ICON.punkt;
  const card=el("div","card"),date=el("div","date");
- date.append(el("span",null,fmt(s.d,{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"})));
+ date.append(el("span",null,fmt(s.d,{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"})+(s.zeit?` · ${s.zeit}`:"")));
  if(s.badge)date.append(el("span","badge",s.badge));
  if(st==="now"&&!s.marker)date.append(el("span","badge","Heute"));
  card.append(date,el("h3",null,s.titel));
@@ -82,7 +82,7 @@ entries.forEach(s=>{
 $("heute").onclick=()=>{const t=route.querySelector(".now")||route.querySelector(".future")||route.lastElementChild;t.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"})};
 
 /* Start + Regler */
-const realLeft=Math.max(0,diff(today,last));
+const realLeft=today<first?total:Math.max(0,diff(today,last));
 const slider=$("slider");slider.max=total;slider.value=Math.max(0,Math.min(total,total-realLeft));
 show(realLeft,false);
 slider.oninput=()=>show(total-Number(slider.value),true);

@@ -1,165 +1,134 @@
 /* ════════════════════════════════════════════════════════════════════
-   CONFIG – HIER ÄNDERST DU ALLES. Die anderen Dateien nie anfassen.
-
-   So geht's: Nur den Text zwischen den "Anführungszeichen" ändern.
-   Kommas, Klammern und Doppelpunkte immer stehen lassen.
-   Zeilen mit  ◄  sind die, die du am häufigsten brauchst.
+   CONFIG – Hier änderst du Reise, Stationen und Texte.
+   Zeiten im Reiseverlauf sind Ortszeiten wie auf dem Ticket.
 
    Übersicht:
      1. FLUG         Flugnummer, Abflug, Ankunft, Verspätung, Status
-     2. STATIONEN    Reise-Termine (Abreise, Boarding, Von Bord)
+     2. STATIONEN    Reise-Termine
      3. TEXTE        Überschriften und Sprüche auf der Seite
      4. BLINKEN      Tempo des Signals
    ════════════════════════════════════════════════════════════════════ */
 window.REISE={
 
-
 /* ╔══════════════════════════════════════════════════════════════════╗
-   ║  1. FLUG                                                         ║
-   ║  Die Flugansicht erscheint automatisch, wenn der Abflug in       ║
-   ║  weniger als 24 Stunden ist. Solange "abflug" leer ist, bleibt   ║
-   ║  sie aus.                                                        ║
+   ║  1. FLUG – Die Flugansicht bleibt aus, solange Abflug und        ║
+   ║  Ankunft leer sind.                                             ║
    ╚══════════════════════════════════════════════════════════════════╝ */
 flug:{
+  nummer:   "",                      // ◄ Flugnummer, z. B. "KL 1762"
 
-  nummer:   "",                      // ◄ Flugnummer, z. B. "LH 1234"
+  /* Format: JJJJ-MM-TTTHH:MM:SS+Zeitzone */
+  abflug:   "",                      // ◄ z. B. "2026-12-20T10:50:00+01:00"
+  ankunft:  "",                      // ◄ z. B. "2026-12-20T11:50:00+01:00"
 
-  /* Zeiten immer mit Zeitzone am Ende:
-     Deutschland im Winter = +01:00, im Sommer = +02:00, Manila = +08:00
-     Format: JJJJ-MM-TT T HH:MM:00 +Zeitzone                              */
-  abflug:   "",                      // ◄ z. B. "2026-12-04T12:00:00+01:00"
-  ankunft:  "",                      // ◄ z. B. "2026-12-04T13:10:00+01:00"
-
-  /* Abflug-Flughafen */
   von:{
-    code:   "",                      // ◄ Kürzel, z. B. "FRA"
-    ort:    "",                      // ◄ Stadt, z. B. "Frankfurt"
-    zone:   "Europe/Berlin"          //   Zeitzone, z. B. "Asia/Manila"
-  },
-
-  /* Ziel-Flughafen */
-  nach:{
-    code:   "BRE",                   // ◄ Kürzel
-    ort:    "Bremen",                // ◄ Stadt
+    code:   "",                      // ◄ Abflug-Kürzel
+    ort:    "",                      // ◄ Abflugort
     zone:   "Europe/Berlin"          //   Zeitzone
   },
-
-  verspaetung: 0,                    // ◄ Verspätung in Minuten, z. B. 25 (Abflug und Ankunft rutschen mit)
-
-  /* Status: leer lassen = läuft automatisch nach Uhrzeit.
-     Nur zum Überschreiben von Hand, dann eines davon eintragen:
-       "airport"  am Flughafen        "takeoff"  hebt ab
-       "flight"   in der Luft         "landing"  Landeanflug
-       "arrived"  gelandet                                                */
-  phase:    "",                      // ◄ meistens leer
-
-  vorlaufStunden: 24                 //   Ab wie vielen Stunden vor Abflug die Flugansicht startet
+  nach:{
+    code:   "BRE",                   // ◄ Ziel-Kürzel
+    ort:    "Bremen",                // ◄ Zielort
+    zone:   "Europe/Berlin"          //   Zeitzone
+  },
+  verspaetung: 0,                    // ◄ Verspätung in Minuten
+  phase:    "",                      //   leer = automatisch
+  vorlaufStunden: 24                 //   Start der Flugansicht in Stunden vor Abflug
 },
 
-
 /* ╔══════════════════════════════════════════════════════════════════╗
-   ║  2. STATIONEN (Reise-Termine)                                    ║
-   ║  Datum immer so: "JJJJ-MM-TT". Reihenfolge ist egal.            ║
-   ║  Das erste und das letzte Datum steuern auch das Widget auf      ║
-   ║  dem iPhone (Start und Ankunft). Icon: flug, schiff, flagge,     ║
-   ║  punkt.                                                          ║
+   ║  2. STATIONEN – Das erste und letzte Datum setzen den           ║
+   ║  90-Tage-Zeitraum. "zeit" ist optional und wird als Ortszeit    ║
+   ║  im Reiseverlauf angezeigt.                                    ║
    ╚══════════════════════════════════════════════════════════════════╝ */
 stops:[
-
-  /* ── Station 1: Abreise ── */
   {
-    datum:  "2026-09-03",            // ◄ Datum
-    kurz:   "Abreise",               //   Kurzname auf dem Zeitstrahl
+    datum:  "2026-12-20",
+    zeit:   "10:50",
+    kurz:   "Bremen",
     icon:   "flug",
-    titel:  "Abreise nach Rotterdam",
-    text:   "Du startest deine Reise und machst dich auf den Weg nach Rotterdam.",
-    ort:    "Rotterdam, Niederlande",// ◄ Ort
+    titel:  "Flug Bremen–Amsterdam",
+    text:   "KLM Cityhopper KL 1762 · Abflug 10:50, Ankunft 11:50 (Ortszeiten).",
+    ort:    "Bremen Airport (BRE) → Amsterdam Schiphol (AMS)",
     badge:  "Start",
-    status: "Auf dem Weg nach Rotterdam."
+    status: "Reise nach Foynes – die 90 Tage beginnen heute."
   },
-
-  /* ── Station 2: Boarding ── */
   {
-    datum:  "2026-09-05",            // ◄ Datum
-    kurz:   "Boarding",
+    datum:  "2026-12-20",
+    zeit:   "11:50",
+    kurz:   "Amsterdam",
+    icon:   "punkt",
+    titel:  "Umstieg in Amsterdam",
+    text:   "Ankunft mit KL 1762 um 11:50. Weiterflug KL 1129 startet um 15:55.",
+    ort:    "Amsterdam Schiphol (AMS)",
+    badge:  "Umstieg"
+  },
+  {
+    datum:  "2026-12-20",
+    zeit:   "15:55",
+    kurz:   "Cork",
+    icon:   "flug",
+    titel:  "Flug Amsterdam–Cork",
+    text:   "KLM Cityhopper KL 1129 · Abflug 15:55, Ankunft 16:40 (Ortszeiten).",
+    ort:    "Amsterdam Schiphol (AMS) → Cork Airport (ORK)",
+    badge:  "Weiterflug"
+  },
+  {
+    datum:  "2026-12-20",
+    zeit:   "16:40",
+    kurz:   "Foynes",
+    icon:   "punkt",
+    titel:  "Ankunft in Cork",
+    text:   "Geplante Landung mit KL 1129. Die Weiterfahrt nach Foynes erfolgt mit dem Taxi.",
+    ort:    "Cork International Airport (ORK)",
+    badge:  "Taxi weiter"
+  },
+  {
+    datum:  "2026-12-20",
+    kurz:   "An Bord",
     icon:   "schiff",
-    titel:  "Auf das Schiff steigen",
-    text:   "Du gehst an Bord. Das Abenteuer auf See beginnt.",
-    ort:    "Rotterdam, Niederlande",// ◄ Ort
-    badge:  "Boarding",
-    status: "Aktuell auf See."
+    titel:  "Taxi nach Foynes & an Bord",
+    text:   "Danach geht es mit dem Taxi nach Foynes und an Bord der Patricia Essberger. Taxi- und Boardingzeit sind noch nicht angegeben.",
+    ort:    "Foynes, Irland",
+    badge:  "Boarding geplant",
+    status: "An Bord der Patricia Essberger – die 90 Tage laufen."
   },
-
-  /* ── Station 3: Liegezeit Brofjorden (mögliches Von-Bord-Gehen) ── */
   {
-    datum:  "2026-12-05",            // ◄ Datum (Liegezeit 05.12. bis 06.12.)
-    kurz:   "Brofjorden",
-    icon:   "punkt",
-    titel:  "Liegezeit Brofjorden",
-    text:   "Das Schiff liegt vom 05.12. bis 06.12. in Brofjorden. Hier kann er von Bord gehen.",
-    ort:    "Brofjorden, Schweden · Liegezeit 05.12.–06.12.",// ◄ Ort
-    badge:  "Möglich",
-    heute:  "Heute liegt das Schiff in Brofjorden.",
-    status: "Liegt in Brofjorden, Von-Bord-Gehen möglich."
-  },
-
-  /* ── Station 4: Liegezeit Helsingborg (mögliches Von-Bord-Gehen) ── */
-  {
-    datum:  "2026-12-06",            // ◄ Datum (Liegezeit 06.12. bis 07.12.)
-    kurz:   "Helsingborg",
-    icon:   "punkt",
-    titel:  "Liegezeit Helsingborg",
-    text:   "Das Schiff liegt vom 06.12. bis 07.12. in Helsingborg. Auch hier kann er von Bord gehen.",
-    ort:    "Helsingborg, Schweden · Liegezeit 06.12.–07.12.",// ◄ Ort
-    badge:  "Möglich",
-    heute:  "Heute liegt das Schiff in Helsingborg.",
-    status: "Liegt in Helsingborg, Von-Bord-Gehen möglich."
-  },
-
-  /* ── Station 5: Zuhause in Elsfleth (= Ankunft, bestimmt den Tage-Zähler und das Widget) ── */
-  {
-    datum:  "2026-12-07",            // ◄ Tag der Ankunft in Elsfleth, sobald klar ist, in welchem Hafen er geht
-    kurz:   "Elsfleth",
+    datum:  "2027-03-20",
+    kurz:   "90 Tage",
     icon:   "flagge",
-    titel:  "Zurück in Elsfleth",
-    text:   "Nach dem Von-Bord-Gehen geht es heim nach Elsfleth. Der genaue Tag steht fest, sobald der Hafen klar ist.",
-    ort:    "Elsfleth, Deutschland",// ◄ Ort
-    badge:  "Voraussichtlich",
-    heute:  "Heute kommt er in Elsfleth an.",
-    status: "Er ist zurück in Elsfleth."
+    titel:  "Ende der 90 Tage",
+    text:   "90 Tage nach dem Start am Sonntag, 20.12.2026.",
+    ort:    "Patricia Essberger",
+    badge:  "90 Tage"
   }
-
-  /* Weitere Station? Block oben kopieren, Komma hinter die vorige } setzen. */
 ],
-
 
 /* ╔══════════════════════════════════════════════════════════════════╗
    ║  3. TEXTE AUF DER SEITE                                          ║
    ╚══════════════════════════════════════════════════════════════════╝ */
-schiff:        "Cuno Essberger",     // ◄ Schiffsname (steht auch im Widget unten)
-seitenTitel:   "Departure — Simon",  //   Titel im Browser-Tab
-titel:         "Simon kommt nach Hause.",
-untertitel:    "Je näher er kommt, desto schneller blinkt das Signal.",
-zaehlerText:   "Tage bis zur Ankunft",
-zaehlerTextEin:"Tag bis zur Ankunft",
-vorStart:      "Die Reise beginnt bald.",
-angekommen:    "Er ist da.",
+schiff:        "Patricia Essberger",
+seitenTitel:   "Departure — Simon",
+titel:         "90 Tage auf See",
+untertitel:    "Deine Reise zur Patricia Essberger beginnt am Sonntag, 20. Dezember.",
+zaehlerText:   "Tage bis zum Ende der 90 Tage",
+zaehlerTextEin:"Tag bis zum Ende der 90 Tage",
+vorStart:      "Die Reise nach Foynes beginnt bald.",
+angekommen:    "Die 90 Tage sind geschafft.",
 
-/* Statussprüche unter dem Zähler. "ab" = Anteil der Reise, der noch vor ihm liegt
-   (1 = ganz weit weg, 0 = da). */
+/* Statussprüche unter dem Zähler. */
 signal:[
-  {ab:0.75, text:"Signal schwach. Er ist noch weit draußen."},
-  {ab:0.45, text:"Das Signal wird stärker."},
-  {ab:0.2,  text:"Er kommt näher."},
-  {ab:0,    text:"Fast da. Das Blinken wird hektisch."}
+  {ab:0.75, text:"Die ersten Wochen an Bord liegen noch vor dir."},
+  {ab:0.45, text:"Die ersten Wochen an Bord sind geschafft."},
+  {ab:0.2,  text:"Die letzten Wochen der 90 Tage beginnen."},
+  {ab:0,    text:"Fast geschafft – die 90 Tage enden bald."}
 ],
-
 
 /* ╔══════════════════════════════════════════════════════════════════╗
    ║  4. BLINKEN                                                      ║
    ╚══════════════════════════════════════════════════════════════════╝ */
-blinkLangsam: 2.8,                   // ◄ Sekunden pro Blinken, wenn er weit weg ist
-blinkSchnell: 0.34,                  // ◄ Sekunden pro Blinken kurz vor Ankunft (nicht unter 0.34)
-bild:         ""                     //   Eigenes Pixelbild (PNG), z. B. "pic/sprite.png". Leer = eingebaute Maske
+blinkLangsam: 2.8,                   // Sekunden pro Blinken, wenn weit entfernt
+blinkSchnell: 0.34,
+bild:         ""
 
 };
