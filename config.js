@@ -12,7 +12,7 @@ window.REISE={
 
 /* 1. FLÜGE – Für neue Flüge reicht: nummer, datum (Abflugtag, Ortszeit).
    Den Rest lädt die Website. Jeder Anschlussflug ist eine eigene Zeile, z. B.:
-   {nummer:"KL 1130", datum:"2027-03-17"},
+   {nummer:"KL 1130", datum:"2027-03-20"},
    Nur falls das Laden nicht klappt, ab/an/von/nach wie unten selbst eintragen. */
 fluege:[
  {nummer:"KL 1762",datum:"2026-12-20",airline:"KLM",ab:"2026-12-20T10:50+01:00",an:"2026-12-20T11:50+01:00",
@@ -81,13 +81,13 @@ stops:[
     status: "An Bord der Patricia Essberger – auf dem Weg durch die Seezeit."
   },
   {
-    datum:  "2027-03-17",
+    datum:  "2027-03-20",
     kurz:   "Heimflug",
     icon:   "flug",
     titel:  "Rückflug nach Hause",
-    text:   "Voraussichtlich um den 17. März. Flugdaten folgen.",
+    text:   "Voraussichtlich um den 20. März. Flugdaten folgen.",
     ort:    "Nach Hause",
-    badge:  "ca. 17.03."
+    badge:  "ca. 20.03."
   }
 ],
 
