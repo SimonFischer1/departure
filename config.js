@@ -97,7 +97,7 @@ stops:[
 schiff:        "Patricia Essberger",
 seitenTitel:   "Departure — Simon",
 titel:         "Auf See bis März",
-untertitel:    "An Bord der Patricia Essberger. Rückflug um den 17. März.",
+untertitel:    "An Bord der Patricia Essberger. Rückflug um den 20. März.",
 zaehlerText:   "Tage bis zum Rückflug",
 zaehlerTextEin:"Tag bis zum Rückflug",
 vorStart:      "Die Reise nach Foynes beginnt bald.",
